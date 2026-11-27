@@ -52,6 +52,17 @@ Every version of the game lives in this repo.
 
 ![The Last Dark: galaxies, the Phantom form and a long trail](images/screenshot-last-dark.png)
 
+## The coin slot
+
+An Arcade Phantasm cabinet:
+
+- **C** inserts a coin. Coins are free and endless, so honest players pretend they're real money.
+- A game costs one coin to start.
+- When you run out of lives, **CONTINUE?** counts down from 10. A coin buys a life and you carry on right where
+  you were.
+- Credits carry over from one Arcade Phantasm cabinet to the next.
+- On a phone, tap **COIN**.
+
 ## Controls
 
 | Key | Does |

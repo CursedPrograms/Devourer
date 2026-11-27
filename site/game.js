@@ -950,7 +950,15 @@
   }
 
   // ---------------------------------------------------------------- input
+  // the coin slot (coin.js): a coin to start, a coin to carry on
+  Cabinet.init({
+    over: function () { return started && state === "over"; },
+    idle: function () { return !started || state === "over"; },
+    resume: function () { lives = 1; hole.inv = 3; overT = 0; state = "playing"; }
+  });
+
   function start() {
+    if (!started && !Cabinet.pay()) return;
     if (started) return;
     started = true;
     splash.classList.add("gone");
@@ -976,7 +984,7 @@
     if (k === "p" || (k === "escape" && state === "paused")) togglePause();
     else if (k === "m") { if (window.Sfx) Sfx.toggleMute(); }
     else if (k === " " && state === "playing") usePower();
-    else if ((k === " " || k === "r") && state === "over" && overT > 1.2) reset();
+    else if ((k === " " || k === "r") && state === "over" && overT > 1.2 && Cabinet.pay()) reset();
     else if (k === "q") setForm((form + unlocked - 1) % unlocked);
     else if (k === "e") setForm((form + 1) % unlocked);
     else if (k >= "1" && k <= "4") setForm(parseInt(k, 10) - 1);
@@ -989,7 +997,7 @@
   // mouse: hold the button to move towards the pointer. touch: drag anywhere
   canvas.addEventListener("pointerdown", function (e) {
     if (!started) { start(); return; }
-    if (state === "over" && overT > 1.2) { reset(); return; }
+    if (state === "over" && overT > 1.2) { if (Cabinet.pay()) reset(); return; }
     pointer.on = true; pointer.x = e.clientX; pointer.y = e.clientY;
     if (e.pointerType === "touch") document.body.classList.add("touch");
   });
@@ -999,7 +1007,7 @@
   function btn(id, fn) {
     document.getElementById(id).addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
   }
-  btn("tPower", function () { if (state === "over" && overT > 1.2) reset(); else usePower(); });
+  btn("tPower", function () { if (state === "over" && overT > 1.2) { if (Cabinet.pay()) reset(); } else usePower(); });
   btn("tForm", function () { setForm((form + 1) % unlocked); });
   btn("tPause", togglePause);
 
